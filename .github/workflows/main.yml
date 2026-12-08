@@ -1,0 +1,27 @@
+name: Python Unit Tests
+
+on:
+  push:
+    branches: [ "main" ] 
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Run tests for Perimeter (perfg.py)
+      run: python -m unittest test_perfg.py
+
+    - name: Run tests for Area (plosfg.py)
+      run: python -m unittest test_plosfg.py
